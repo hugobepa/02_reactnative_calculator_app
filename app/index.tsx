@@ -1,20 +1,23 @@
-import { globalStyles } from '@/styles/global-styles'
-import React from 'react'
-import { Text, View } from 'react-native'
+import { globalStyles } from '@/styles/global-styles';
+import React from 'react';
+import { View } from 'react-native';
+import ThemeText from '../components/ThemeText';
 
 const CalculatorApp = () => {
   
     
   return (
     <View style={globalStyles.calculatorContainer}>
-      <Text
-      style={globalStyles.mainResult}
-      numberOfLines={1}
-      adjustsFontSizeToFit
-      >CalculatorApp</Text>
-       <Text
-      style={globalStyles.subResult}
-      >CalculatorApp</Text>
+      <ThemeText
+        variant ='h1'
+      >CalculatorApp</ThemeText>
+       <ThemeText
+        variant ='h2'
+      >CalculatorApp</ThemeText>
+
+      <ThemeText >
+          hola mundo
+      </ThemeText >
     </View>
   )
 }

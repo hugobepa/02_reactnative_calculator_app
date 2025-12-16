@@ -5,6 +5,10 @@ expo o pantalla negra
 
 Android studio/more actions/virtual_device_manager/device_manager/dispositivo virtual/3 puntos/wipe-data
 
+npm start 
+
+---------
+
 adb kill-server
 
 adb start-server
@@ -17,3 +21,4 @@ sino se actualiza:
 
 r
 
+--------------------
