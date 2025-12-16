@@ -1,5 +1,5 @@
 //https://docs.expo.dev/develop/user-interface/fonts/#how-to-choose-between-otf-and-ttf
-import { Colors } from '@/constants/theme'
+import { globalStyles } from '@/styles/global-styles'
 import { useFonts } from 'expo-font'
 import { Slot } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
@@ -21,7 +21,7 @@ const RootLayout =  () => {
   }
 
   return (
-    <View style={{backgroundColor: Colors.background, flex:1}}>
+    <View style={globalStyles.blackground}>
       
       <Slot />
 
