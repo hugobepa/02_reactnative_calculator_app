@@ -26,7 +26,31 @@ export const useCalculator = () => {
 
     const buildNumber = (numberString: string) =>{
 
-        console.log({numberString})
+       if(number.includes('.') && numberString === '.')  return;
+
+       if(number.startsWith('0') || number.startsWith('-0')){
+
+        if(numberString === '.'){
+            return setNumber(number + numberString)
+        }
+            //evaluar si es otro cero y no hay punto
+            if(numberString === '0' && number.includes('.')){
+                return setNumber(number + numberString)
+            }
+            //evaluar si es diferente de cero, no hay punto y es el primero numero
+            if( numberString !== '0' && !number.includes('.')){
+                return setNumber(numberString);
+            }
+
+            //evitar muchos 0
+            if(numberString === '0' && !number.includes('.')){
+                return
+            }
+            
+            return(number + numberString)
+       }
+
+       setNumber(number + numberString)
     }
 
 
