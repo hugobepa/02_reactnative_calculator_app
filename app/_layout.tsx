@@ -1,24 +1,25 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+//https://docs.expo.dev/develop/user-interface/fonts/#how-to-choose-between-otf-and-ttf
+import { useFonts } from 'expo-font'
+import { Slot } from 'expo-router'
+import React from 'react'
+import { Text, View } from 'react-native'
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const RootLayout =  () => {
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+  const[loaded,error] = useFonts({
+     Spacemono:  require('../assets/fonts/SpaceMono-Regular.ttf')
+  })
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+ 
+
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <View>
+      <Text>Rootlayout</Text>
+      <Slot />
+    </View>
+  )
 }
+
+export default RootLayout
+
