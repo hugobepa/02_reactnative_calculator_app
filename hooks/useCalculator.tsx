@@ -1,4 +1,4 @@
-import { useEffect, useState,useRef} from "react";
+import { useEffect, useRef, useState } from "react";
 
 
 enum Operator {
@@ -15,7 +15,7 @@ export const useCalculator = () => {
     const [number, setNumber] = useState('0')
      const [prevNumber, setPrevNumber] = useState('0')
 
-    const lastOperation = useRef<Operator>();
+    const lastOperation = useRef<Operator>(Operator.add);
 
     useEffect(() => {
      //TODO: calcular subresultado
@@ -29,7 +29,7 @@ export const useCalculator = () => {
         setPrevNumber('0')
         setFormula('0')
 
-        lastOperation.current =undefined;
+        lastOperation.current = Operator.add;
     }
     
     const toggleSign =() => {
