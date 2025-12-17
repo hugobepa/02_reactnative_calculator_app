@@ -8,7 +8,7 @@ import ThemeText from '../components/ThemeText';
 
 const CalculatorApp = () => {
   
-  const{formula,buildNumber}=useCalculator();
+  const{formula,buildNumber,clean,toggleSign,deleteLast}=useCalculator();
     
   return (
     <View style={globalStyles.calculatorContainer}>
@@ -21,9 +21,9 @@ const CalculatorApp = () => {
        {/**Filas de botones */}
 
        <View style={globalStyles.row}>
-          <CalculatorButton label={'c'} blackText color={Colors.lightGray} onPress={()=>console.log('c') } />
-           <CalculatorButton label={'+/-'} blackText color={Colors.lightGray} onPress={()=>console.log('+/-') }  />
-            <CalculatorButton label={'del'} blackText color={Colors.lightGray} onPress={()=>console.log('del')} />
+          <CalculatorButton label={'c'} blackText color={Colors.lightGray} onPress={clean} />
+           <CalculatorButton label={'+/-'} blackText color={Colors.lightGray} onPress={toggleSign }  />
+            <CalculatorButton label={'del'} blackText color={Colors.lightGray} onPress={deleteLast} />
              <CalculatorButton label={'÷'} color={Colors.orange} onPress={()=>console.log('÷')}/>
        </View>
 
